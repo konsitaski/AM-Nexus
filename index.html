@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>AM Nexus — Elite Digital Agency | Website in 1 Day</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+/* ==================== ROOT VARS ==================== */
+:root{
+  --void:#000208;
+  --deep:#010414;
+  --panel:rgba(0,8,30,0.85);
+  --panel2:rgba(0,20,60,0.4);
+  --c1:#00ffff;   /* cyan */
+  --c2:#bf00ff;   /* electric purple */
+  --c3:#ff00aa;   /* hot pink */
+  --c4:#00ff88;   /* green accent */
+  --c5:#ff6600;   /* orange warning */
+  --dim:#8899bb;
+  --txt:#ccd6f6;
+  --border:rgba(0,255,255,0.18);
+  --border2:rgba(191,0,255,0.22);
+  --glow-c:0 0 20px rgba(0,255,255,0.6),0 0 60px rgba(0,255,255,0.2);
+  --glow-p:0 0 20px rgba(191,0,255,0.6),0 0 60px rgba(191,0,255,0.2);
+  --glow-k:0 0 20px rgba(255,0,170,0.5),0 0 60px rgba(255,0,170,0.15);
+  --head:'Orbitron',monospace;
+  --sub:'Rajdhani',sans-serif;
+  --body:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background:var(--void);
+  color:var(--txt);
+  font-family:var(--body);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ==================== CURSOR ==================== */
+#cur{position:fixed;width:8px;height:8px;background:var(--c1);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);box-shadow:var(--glow-c);transition:transform .08s;}
+#cur-outer{position:fixed;width:32px;height:32px;border:1px solid rgba(0,255,255,0.6);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all .14s ease;}
+#cur-cross-h{position:fixed;width:20px;height:1px;background:rgba(0,255,255,0.35);pointer-events:none;z-index:99997;transform:translate(-50%,-50%);}
+#cur-cross-v{position:fixed;width:1px;height:20px;background:rgba(0,255,255,0.35);pointer-events:none;z-index:99997;transform:translate(-50%,-50%);}
+
+/* ==================== SCAN LINE ==================== */
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,255,0.015) 2px,rgba(0,255,255,0.015) 4px);pointer-events:none;z-index:9990;animation:scan 8s linear infinite;}
+@keyframes scan{from{background-position:0 0}to{background-position:0 100px}}
+
+/* ==================== LOADER ==================== */
+#loader{position:fixed;inset:0;background:var(--void);z-index:99000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;animation:loaderOut .5s ease 2.2s forwards;}
+@keyframes loaderOut{to{opacity:0;pointer-events:none;visibility:hidden;}}
+.ld-ring{width:80px;height:80px;border:2px solid transparent;border-top-color:var(--c1);border-right-color:var(--c2);border-radius:50%;animation:spin 1s linear infinite;box-shadow:var(--glow-c) inset,var(--glow-c);}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ld-logo{font-family:var(--head);font-size:2.2rem;font-weight:900;letter-spacing:.15em;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;animation:logoFlicker 2s ease infinite;}
+@keyframes logoFlicker{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.4}94%{opacity:1}97%{opacity:.7}98%{opacity:1}}
+.ld-bar-wrap{width:260px;height:3px;background:rgba(0,255,255,0.1);border-radius:3px;overflow:hidden;border:1px solid rgba(0,255,255,0.15);}
+.ld-bar{height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));animation:ldFill 2s ease forwards;}
+@keyframes ldFill{from{width:0}to{width:100%}}
+.ld-txt{font-family:var(--sub);font-size:.7rem;letter-spacing:.3em;color:var(--c1);text-transform:uppercase;opacity:.7;}
+
+/* ==================== NAV ==================== */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(0,2,8,0.75);backdrop-filter:blur(24px);border-bottom:1px solid rgba(0,255,255,0.1);transition:all .3s;}
+#nav.solid{background:rgba(0,2,8,.97);}
+.nav-logo{font-family:var(--head);font-size:1.3rem;font-weight:900;letter-spacing:.1em;text-decoration:none;position:relative;}
+.nav-logo span:first-child{color:var(--c1);text-shadow:0 0 15px var(--c1);}
+.nav-logo span:last-child{color:var(--c2);text-shadow:0 0 15px var(--c2);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-family:var(--sub);color:var(--dim);text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;transition:all .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--c1);box-shadow:0 0 8px var(--c1);transition:width .3s;}
+.nav-links a:hover{color:var(--c1);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{font-family:var(--sub);font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:var(--void);background:linear-gradient(90deg,var(--c1),var(--c2));padding:9px 22px;border-radius:3px;transition:all .3s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
+.nav-cta:hover{box-shadow:var(--glow-c);transform:translateY(-1px);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:none;}
+.ham span{display:block;width:22px;height:2px;border-radius:2px;transition:all .3s;}
+.ham span:nth-child(1){background:var(--c1);}
+.ham span:nth-child(2){background:var(--c2);}
+.ham span:nth-child(3){background:var(--c3);}
+.mob-nav{display:none;position:fixed;top:68px;left:0;right:0;background:rgba(0,2,12,.98);backdrop-filter:blur(20px);padding:24px 5%;border-bottom:1px solid var(--border);z-index:999;}
+.mob-nav.open{display:block;}
+.mob-nav ul{list-style:none;display:flex;flex-direction:column;gap:18px;}
+.mob-nav a{font-family:var(--sub);color:var(--txt);text-decoration:none;font-size:1rem;letter-spacing:.08em;}
+
+/* ==================== SECTION BASE ==================== */
+section{padding:100px 5%;position:relative;}
+.sec-label{display:inline-flex;align-items:center;gap:10px;font-family:var(--sub);font-size:.65rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--c1);margin-bottom:14px;}
+.sec-label::before{content:'';width:24px;height:1px;background:var(--c1);box-shadow:0 0 8px var(--c1);}
+.sec-label::after{content:'';width:24px;height:1px;background:var(--c1);box-shadow:0 0 8px var(--c1);}
+h2.sec-h{font-family:var(--head);font-size:clamp(1.7rem,3.5vw,2.7rem);font-weight:800;letter-spacing:.04em;line-height:1.15;margin-bottom:14px;text-transform:uppercase;}
+h2.sec-h .g{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+h2.sec-h .gp{background:linear-gradient(90deg,var(--c2),var(--c3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.sec-desc{font-size:.92rem;color:var(--dim);line-height:1.8;max-width:500px;margin-bottom:52px;font-weight:300;}
+
+/* ==================== CYBER GRID BG ==================== */
+.cyber-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,255,0.04) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;}
+.cyber-grid::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,var(--void) 80%);}
+
+/* ==================== HERO ==================== */
+#hero{min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:0 5%;}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;width:100%;}
+.hero-left{}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--sub);font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--c3);margin-bottom:20px;}
+.hero-eyebrow::before{content:'[';color:var(--c1);font-size:.9rem;}
+.hero-eyebrow::after{content:']';color:var(--c1);font-size:.9rem;}
+.hero-blink{width:6px;height:6px;background:var(--c3);border-radius:50%;animation:blink 1.2s ease infinite;box-shadow:0 0 8px var(--c3);}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+h1.hero-h{font-family:var(--head);font-size:clamp(2.2rem,5vw,4.4rem);font-weight:900;line-height:1.05;letter-spacing:.02em;text-transform:uppercase;margin-bottom:22px;}
+h1.hero-h .ln1{display:block;color:#fff;text-shadow:0 0 30px rgba(255,255,255,0.15);}
+h1.hero-h .ln2{display:block;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px rgba(0,255,255,0.4));}
+h1.hero-h .ln3{display:block;color:rgba(255,255,255,0.6);font-size:clamp(1rem,2.2vw,1.8rem);font-weight:400;letter-spacing:.15em;margin-top:6px;}
+.hero-sub{font-size:.95rem;color:var(--dim);line-height:1.8;max-width:480px;margin-bottom:30px;font-weight:300;}
+.hero-sub strong{color:var(--c1);font-weight:600;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px;}
+.hb{font-family:var(--sub);font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:2px;display:flex;align-items:center;gap:6px;}
+.hb.c{background:rgba(0,255,255,0.08);border:1px solid rgba(0,255,255,0.3);color:var(--c1);}
+.hb.p{background:rgba(191,0,255,0.08);border:1px solid rgba(191,0,255,0.3);color:var(--c2);}
+.hb.k{background:rgba(255,0,170,0.08);border:1px solid rgba(255,0,170,0.3);color:var(--c3);}
+.hb.g{background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.3);color:var(--c4);}
+.urgency-bar{background:rgba(255,102,0,0.1);border:1px solid rgba(255,102,0,0.35);border-left:3px solid var(--c5);padding:11px 16px;border-radius:3px;font-family:var(--sub);font-size:.8rem;color:var(--c5);letter-spacing:.06em;margin-bottom:28px;display:flex;align-items:center;gap:10px;}
+.urgency-bar::before{content:'⚠';font-size:1rem;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{font-family:var(--sub);font-size:.82rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--void);background:linear-gradient(90deg,var(--c1),var(--c2));padding:14px 32px;border-radius:3px;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:all .3s;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary:hover{box-shadow:var(--glow-c);transform:translateY(-2px);filter:brightness(1.15);}
+.btn-outline{font-family:var(--sub);font-size:.82rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--c1);background:transparent;border:1px solid var(--c1);padding:14px 32px;border-radius:3px;transition:all .3s;display:inline-flex;align-items:center;gap:8px;}
+.btn-outline:hover{background:rgba(0,255,255,0.08);box-shadow:var(--glow-c);}
+.hero-right{display:flex;justify-content:center;align-items:center;}
+#hero-3d{width:min(500px,100%);height:min(500px,80vw);}
+.hero-scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--sub);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);}
+.hero-scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--c1),transparent);animation:scrollPulse 2s ease infinite;}
+@keyframes scrollPulse{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.3;transform:scaleY(.5)}}
+
+/* ==================== ABOUT ==================== */
+#about{background:var(--deep);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+#about-3d{width:100%;height:420px;}
+.about-text .ceo-panel{margin-top:28px;background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--c1);padding:22px 24px;display:flex;align-items:center;gap:20px;position:relative;overflow:hidden;}
+.ceo-panel::before{content:'CEO';position:absolute;right:16px;top:10px;font-family:var(--head);font-size:.55rem;letter-spacing:.2em;color:var(--c1);opacity:.3;}
+.ceo-av{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:1.2rem;font-weight:900;color:var(--void);flex-shrink:0;box-shadow:var(--glow-c);}
+.ceo-name{font-family:var(--head);font-size:1rem;font-weight:700;color:#fff;letter-spacing:.08em;}
+.ceo-role{font-family:var(--sub);font-size:.72rem;color:var(--c1);letter-spacing:.12em;text-transform:uppercase;margin-top:2px;}
+.ceo-quote{font-size:.8rem;color:var(--dim);margin-top:6px;line-height:1.6;font-style:italic;}
+.tag-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;}
+.tag{font-family:var(--sub);font-size:.67rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 13px;border:1px solid var(--border);color:var(--c1);border-radius:2px;background:rgba(0,255,255,0.05);}
+
+/* ==================== SERVICES ==================== */
+#services{background:var(--void);}
+.sv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;}
+.sv-card{background:var(--panel);border:1px solid var(--border);padding:24px 20px;position:relative;overflow:hidden;transition:all .35s;cursor:default;}
+.sv-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,255,0.04),transparent);opacity:0;transition:opacity .35s;}
+.sv-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c1),var(--c2));transform:scaleX(0);transition:transform .35s;}
+.sv-card:hover{border-color:rgba(0,255,255,0.45);transform:translateY(-5px);box-shadow:0 15px 50px rgba(0,255,255,0.08);}
+.sv-card:hover::before{opacity:1;}
+.sv-card:hover::after{transform:scaleX(1);}
+.sv-num{font-family:var(--head);font-size:.58rem;color:var(--c2);letter-spacing:.15em;margin-bottom:12px;opacity:.6;}
+.sv-icon{font-size:1.6rem;margin-bottom:14px;display:block;}
+.sv-card h3{font-family:var(--sub);font-size:.95rem;font-weight:700;color:#fff;letter-spacing:.04em;margin-bottom:8px;}
+.sv-card p{font-size:.78rem;color:var(--dim);line-height:1.65;}
+
+/* ==================== PRODUCTS ==================== */
+#products{background:var(--deep);}
+.pr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.pr-card{background:var(--panel);border:1px solid var(--border2);padding:28px;position:relative;overflow:hidden;transition:all .35s;}
+.pr-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c2),var(--c3));transform:scaleX(0);transition:transform .35s;}
+.pr-card:hover{border-color:rgba(191,0,255,0.45);transform:translateY(-5px);box-shadow:0 15px 50px rgba(191,0,255,0.1);}
+.pr-card:hover::before{transform:scaleX(1);}
+.pr-badge{display:inline-block;font-family:var(--sub);font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:3px 10px;margin-bottom:14px;border-radius:2px;}
+.pr-badge.hot{background:rgba(255,0,170,0.15);color:var(--c3);border:1px solid rgba(255,0,170,0.3);}
+.pr-badge.new{background:rgba(0,255,136,0.12);color:var(--c4);border:1px solid rgba(0,255,136,0.3);}
+.pr-badge.pop{background:rgba(0,255,255,0.1);color:var(--c1);border:1px solid rgba(0,255,255,0.25);}
+.pr-badge.rdy{background:rgba(191,0,255,0.12);color:var(--c2);border:1px solid rgba(191,0,255,0.3);}
+.pr-icon{font-size:2rem;margin-bottom:14px;display:block;}
+.pr-card h3{font-family:var(--sub);font-size:1.05rem;font-weight:700;color:#fff;letter-spacing:.04em;margin-bottom:10px;}
+.pr-card p{font-size:.82rem;color:var(--dim);line-height:1.65;}
+
+/* ==================== DASHBOARD ==================== */
+#dashboard{background:var(--void);}
+.dash-outer{background:rgba(0,6,22,0.95);border:1px solid rgba(0,255,255,0.15);border-radius:6px;overflow:hidden;box-shadow:0 0 80px rgba(0,255,255,0.06),0 0 40px rgba(191,0,255,0.04);}
+.dash-titlebar{background:rgba(0,255,255,0.04);border-bottom:1px solid rgba(0,255,255,0.12);padding:12px 20px;display:flex;align-items:center;gap:8px;}
+.dot{width:10px;height:10px;border-radius:50%;}
+.dash-path{font-family:var(--head);font-size:.6rem;letter-spacing:.15em;color:var(--dim);margin-left:12px;}
+.dash-body{display:grid;grid-template-columns:180px 1fr;min-height:400px;}
+.dash-side{border-right:1px solid rgba(0,255,255,0.1);padding:16px 12px;display:flex;flex-direction:column;gap:4px;}
+.ds-item{font-family:var(--sub);font-size:.72rem;letter-spacing:.08em;color:var(--dim);padding:9px 12px;border-radius:3px;display:flex;align-items:center;gap:9px;transition:all .2s;cursor:default;}
+.ds-item.ac{background:rgba(0,255,255,0.08);color:var(--c1);border:1px solid rgba(0,255,255,0.18);}
+.ds-item:hover:not(.ac){background:rgba(255,255,255,0.03);color:var(--txt);}
+.dash-main{padding:20px;display:flex;flex-direction:column;gap:16px;}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.kpi{background:rgba(0,255,255,0.04);border:1px solid rgba(0,255,255,0.12);padding:15px 14px;border-radius:4px;}
+.kpi-v{font-family:var(--head);font-size:1.4rem;font-weight:800;line-height:1;}
+.kpi-l{font-family:var(--sub);font-size:.64rem;letter-spacing:.1em;color:var(--dim);margin-top:4px;text-transform:uppercase;}
+.kpi-c{font-size:.64rem;font-weight:600;margin-top:6px;}
+.kpi-c.up{color:var(--c4);}
+.kpi-c.dn{color:#ff4444;}
+.ch-row{display:grid;grid-template-columns:2fr 1fr;gap:14px;}
+.ch-panel{background:rgba(0,255,255,0.03);border:1px solid rgba(0,255,255,0.1);padding:16px;border-radius:4px;}
+.ch-title{font-family:var(--sub);font-size:.7rem;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin-bottom:14px;}
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:80px;}
+.b{flex:1;border-radius:3px 3px 0 0;min-width:0;transition:height .9s cubic-bezier(.34,1.56,.64,1);}
+.b.even{background:linear-gradient(to top,var(--c2),var(--c1));}
+.b.odd{background:linear-gradient(to top,rgba(0,255,255,0.3),rgba(0,255,255,0.5));}
+.donut-area{display:flex;flex-direction:column;align-items:center;gap:12px;}
+.dl{display:flex;align-items:center;gap:7px;font-size:.66rem;color:var(--dim);font-family:var(--sub);}
+.dl-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.tbl-panel{background:rgba(0,255,255,0.03);border:1px solid rgba(0,255,255,0.1);padding:16px;border-radius:4px;}
+.dt{width:100%;border-collapse:collapse;font-size:.7rem;}
+.dt th{font-family:var(--sub);letter-spacing:.1em;color:var(--dim);text-align:left;padding:0 0 10px;border-bottom:1px solid rgba(0,255,255,0.1);text-transform:uppercase;font-size:.62rem;}
+.dt td{padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--txt);}
+.ds{display:inline-block;font-family:var(--sub);font-size:.62rem;font-weight:700;letter-spacing:.08em;padding:2px 9px;border-radius:2px;}
+.ds.dn{background:rgba(0,255,136,0.1);color:var(--c4);border:1px solid rgba(0,255,136,0.25);}
+.ds.pe{background:rgba(255,102,0,0.1);color:var(--c5);border:1px solid rgba(255,102,0,0.25);}
+.ds.pr{background:rgba(0,255,255,0.1);color:var(--c1);border:1px solid rgba(0,255,255,0.2);}
+
+/* ==================== WHY ==================== */
+#why{background:var(--deep);}
+.wy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.wy-card{background:var(--panel);border:1px solid var(--border);padding:32px 26px;text-align:center;transition:all .35s;position:relative;overflow:hidden;}
+.wy-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(0,255,255,0.06),transparent 60%);opacity:0;transition:opacity .35s;}
+.wy-card:hover{transform:translateY(-8px);border-color:rgba(0,255,255,0.4);box-shadow:0 20px 60px rgba(0,255,255,0.08);}
+.wy-card:hover::before{opacity:1;}
+.wy-icon{font-size:2rem;margin-bottom:16px;display:block;}
+.wy-card h3{font-family:var(--head);font-size:.85rem;font-weight:700;color:#fff;letter-spacing:.1em;text-transform:uppercase;margin-bottom:11px;}
+.wy-card p{font-size:.8rem;color:var(--dim);line-height:1.7;}
+
+/* ==================== STATS ==================== */
+#stats{background:var(--void);padding:80px 5%;}
+.stats-panel{background:var(--panel);border:1px solid var(--border);padding:60px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center;position:relative;overflow:hidden;}
+.stats-panel::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,255,0.04),rgba(191,0,255,0.04));pointer-events:none;}
+.stats-panel::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c2),var(--c1));animation:scanLine 4s linear infinite;}
+@keyframes scanLine{from{background-position:0 0}to{background-position:200% 0}}
+.stat-v{font-family:var(--head);font-size:clamp(2rem,4vw,3.2rem);font-weight:900;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;filter:drop-shadow(0 0 10px rgba(0,255,255,0.3));}
+.stat-l{font-family:var(--sub);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:10px;}
+
+/* ==================== PRICING ==================== */
+#pricing{background:var(--deep);}
+.px-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;}
+.px-card{background:var(--panel);border:1px solid var(--border);padding:36px 28px;position:relative;overflow:hidden;transition:all .35s;}
+.px-card.featured{border-color:var(--c1);box-shadow:0 0 40px rgba(0,255,255,0.12),inset 0 0 40px rgba(0,255,255,0.03);}
+.px-card.featured::before{content:'MOST POPULAR';position:absolute;top:0;right:0;font-family:var(--head);font-size:.5rem;letter-spacing:.2em;background:linear-gradient(90deg,var(--c1),var(--c2));color:var(--void);padding:4px 14px;}
+.px-card:hover{transform:translateY(-6px);border-color:rgba(0,255,255,0.5);}
+.px-tier{font-family:var(--head);font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--dim);margin-bottom:12px;}
+.px-name{font-family:var(--head);font-size:1.2rem;font-weight:800;color:#fff;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;}
+.px-price{font-family:var(--head);font-size:1.8rem;font-weight:900;margin-bottom:6px;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.px-price-note{font-family:var(--sub);font-size:.72rem;color:var(--dim);margin-bottom:22px;letter-spacing:.06em;}
+.px-div{height:1px;background:linear-gradient(90deg,var(--c1),transparent);margin-bottom:22px;opacity:.3;}
+.px-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.px-features li{font-size:.8rem;color:var(--txt);display:flex;align-items:flex-start;gap:10px;line-height:1.5;}
+.px-features li::before{content:'›';color:var(--c1);font-size:1rem;flex-shrink:0;margin-top:-1px;}
+.btn-px{display:block;font-family:var(--sub);font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;text-align:center;padding:13px 20px;border-radius:3px;transition:all .3s;}
+.btn-px.solid{background:linear-gradient(90deg,var(--c1),var(--c2));color:var(--void);}
+.btn-px.solid:hover{box-shadow:var(--glow-c);transform:translateY(-1px);}
+.btn-px.ghost{border:1px solid var(--c1);color:var(--c1);}
+.btn-px.ghost:hover{background:rgba(0,255,255,0.08);box-shadow:var(--glow-c);}
+
+/* ==================== TESTIMONIALS ==================== */
+#testimonials{background:var(--void);}
+.ts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.ts-card{background:var(--panel);border:1px solid var(--border);padding:28px;transition:all .35s;position:relative;}
+.ts-card::before{content:'"';position:absolute;top:12px;right:20px;font-size:5rem;color:var(--c1);opacity:.06;font-family:Georgia,serif;line-height:1;}
+.ts-card:hover{transform:translateY(-5px);border-color:rgba(0,255,255,0.35);}
+.ts-stars{color:var(--c1);font-size:.8rem;letter-spacing:3px;margin-bottom:14px;text-shadow:0 0 8px var(--c1);}
+.ts-txt{font-size:.85rem;color:var(--txt);line-height:1.75;margin-bottom:18px;font-style:italic;}
+.ts-auth{display:flex;align-items:center;gap:13px;}
+.ts-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:.75rem;font-weight:800;color:var(--void);flex-shrink:0;}
+.ts-name{font-family:var(--sub);font-weight:700;font-size:.85rem;color:#fff;letter-spacing:.04em;}
+.ts-role{font-size:.7rem;color:var(--dim);margin-top:2px;}
+
+/* ==================== CTA ==================== */
+#cta{background:var(--deep);padding:100px 5%;}
+.cta-box{background:var(--panel);border:1px solid var(--border);padding:72px 60px;text-align:center;position:relative;overflow:hidden;}
+.cta-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(0,255,255,0.1),transparent 60%);}
+.cta-box::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));}
+.cta-tag{display:inline-block;font-family:var(--sub);font-size:.65rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--c3);border:1px solid rgba(255,0,170,0.3);padding:6px 16px;border-radius:2px;margin-bottom:22px;background:rgba(255,0,170,0.06);}
+.cta-box h2{font-family:var(--head);font-size:clamp(1.6rem,3.5vw,2.8rem);font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px;}
+.cta-box p{color:var(--dim);font-size:.9rem;max-width:480px;margin:0 auto 32px;line-height:1.8;}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.cta-trust{display:flex;gap:24px;justify-content:center;margin-top:28px;flex-wrap:wrap;}
+.ct{font-family:var(--sub);font-size:.7rem;letter-spacing:.1em;color:var(--dim);display:flex;align-items:center;gap:6px;}
+.ct::before{content:'✓';color:var(--c4);font-size:.8rem;}
+
+/* ==================== CONTACT ==================== */
+#contact{background:var(--void);}
+.co-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+.co-info{display:flex;flex-direction:column;gap:16px;}
+.co-item{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--c1);padding:15px 18px;display:flex;align-items:center;gap:14px;}
+.co-ic{font-size:1.1rem;flex-shrink:0;}
+.co-lb{font-family:var(--sub);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:2px;}
+.co-vl{font-weight:600;font-size:.85rem;color:#fff;}
+.co-vl a{color:#fff;text-decoration:none;transition:color .2s;}
+.co-vl a:hover{color:var(--c1);}
+.co-form{display:flex;flex-direction:column;gap:14px;}
+.fg label{font-family:var(--sub);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:7px;}
+.fg input,.fg textarea{width:100%;background:rgba(0,255,255,0.03);border:1px solid var(--border);padding:13px 16px;color:#fff;font-family:var(--body);font-size:.87rem;outline:none;transition:border-color .2s,box-shadow .2s;border-radius:2px;}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(136,153,187,0.5);}
+.fg input:focus,.fg textarea:focus{border-color:var(--c1);box-shadow:0 0 15px rgba(0,255,255,0.1);}
+.fg textarea{min-height:120px;resize:vertical;}
+.f-btn{font-family:var(--sub);font-size:.82rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--void);background:linear-gradient(90deg,var(--c1),var(--c2));border:none;padding:14px 32px;cursor:none;transition:all .3s;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);width:100%;}
+.f-btn:hover{box-shadow:var(--glow-c);filter:brightness(1.1);}
+
+/* ==================== FOOTER ==================== */
+footer{background:rgba(0,1,6,0.98);border-top:1px solid rgba(0,255,255,0.1);padding:52px 5% 24px;}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:36px;}
+.ft-logo{font-family:var(--head);font-size:1.4rem;font-weight:900;letter-spacing:.1em;display:block;margin-bottom:14px;}
+.ft-logo span:first-child{color:var(--c1);text-shadow:0 0 12px var(--c1);}
+.ft-logo span:last-child{color:var(--c2);text-shadow:0 0 12px var(--c2);}
+.ft-desc{font-size:.8rem;color:var(--dim);line-height:1.75;max-width:260px;}
+.ft-soc{display:flex;gap:10px;margin-top:18px;}
+.soc{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all .2s;font-size:.85rem;}
+.soc:hover{border-color:var(--c1);background:rgba(0,255,255,0.08);box-shadow:0 0 12px rgba(0,255,255,0.2);}
+.ft-col h4{font-family:var(--head);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c1);margin-bottom:16px;}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.ft-col a{font-size:.8rem;color:var(--dim);text-decoration:none;transition:color .2s;font-family:var(--sub);}
+.ft-col a:hover{color:var(--c1);}
+.ft-bottom{border-top:1px solid rgba(255,255,255,0.05);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.ft-bottom p{font-size:.74rem;color:var(--dim);font-family:var(--sub);}
+.ft-bottom .ft-tag{font-family:var(--head);font-size:.6rem;letter-spacing:.15em;color:var(--c1);text-shadow:0 0 8px var(--c1);}
+
+/* ==================== WA FLOAT ==================== */
+#wa-float{position:fixed;bottom:26px;right:26px;z-index:5000;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+.wa-label{font-family:var(--sub);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(37,211,102,0.15);border:1px solid rgba(37,211,102,0.3);padding:5px 12px;border-radius:100px;animation:waLabelPulse 3s ease infinite;}
+@keyframes waLabelPulse{0%,100%{opacity:1}50%{opacity:.6}}
+#wa-btn{background:linear-gradient(135deg,#25d366,#128c7e);display:flex;align-items:center;gap:10px;padding:13px 20px;border-radius:100px;text-decoration:none;color:#fff;font-family:var(--sub);font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 0 30px rgba(37,211,102,0.4);animation:waPulse 2.5s ease-in-out infinite;}
+@keyframes waPulse{0%,100%{box-shadow:0 0 30px rgba(37,211,102,0.4)}50%{box-shadow:0 0 55px rgba(37,211,102,0.7)}}
+#wa-btn svg{width:20px;height:20px;flex-shrink:0;}
+
+/* ==================== REVEAL ==================== */
+.rev{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease;}
+.rev.vis{opacity:1;transform:translateY(0);}
+.rev-l{opacity:0;transform:translateX(-36px);transition:opacity .7s ease,transform .7s ease;}
+.rev-l.vis{opacity:1;transform:translateX(0);}
+.rev-r{opacity:0;transform:translateX(36px);transition:opacity .7s ease,transform .7s ease;}
+.rev-r.vis{opacity:1;transform:translateX(0);}
+
+/* ==================== RESPONSIVE ==================== */
+@media(max-width:1100px){
+  .px-grid{grid-template-columns:1fr 1fr;}
+  .about-grid,.co-grid{grid-template-columns:1fr;}
+  .dash-body{grid-template-columns:1fr;}
+  .dash-side{flex-direction:row;flex-wrap:wrap;gap:6px;}
+  .kpi-row{grid-template-columns:repeat(2,1fr);}
+  .ch-row{grid-template-columns:1fr;}
+  .wy-grid{grid-template-columns:repeat(2,1fr);}
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .ft-grid{grid-template-columns:1fr 1fr;}
+  .stats-panel{grid-template-columns:repeat(2,1fr);}
+  .ts-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  section{padding:68px 5%;}
+  .nav-links,.nav-cta{display:none;}
+  .ham{display:flex;}
+  .sv-grid,.ts-grid,.wy-grid,.pr-grid{grid-template-columns:1fr;}
+  .px-grid{grid-template-columns:1fr;}
+  .ft-grid{grid-template-columns:1fr;}
+  .cta-box{padding:44px 22px;}
+  .stats-panel{padding:36px 22px;grid-template-columns:1fr 1fr;}
+  #about-3d{height:260px;}
+  h1.hero-h{letter-spacing:.01em;}
+}
+@media(max-width:480px){
+  .kpi-row{grid-template-columns:1fr 1fr;}
+  .hero-btns{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-outer"></div>
+<div id="cur-cross-h"></div>
+<div id="cur-cross-v"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-ring"></div>
+  <div class="ld-logo">AM NEXUS</div>
+  <div class="ld-bar-wrap"><div class="ld-bar"></div></div>
+  <div class="ld-txt">Initializing System...</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#"><span>AM</span><span>NEXUS</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="https://wa.me/923498012117?text=I%20want%20to%20order%20a%20service" target="_blank">Order Now</a>
+  <div class="ham" id="ham" onclick="toggleMob()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob-nav" id="mob-nav"><ul>
+  <li><a href="#about" onclick="closeMob()">About</a></li>
+  <li><a href="#services" onclick="closeMob()">Services</a></li>
+  <li><a href="#products" onclick="closeMob()">Products</a></li>
+  <li><a href="#pricing" onclick="closeMob()">Pricing</a></li>
+  <li><a href="#testimonials" onclick="closeMob()">Reviews</a></li>
+  <li><a href="#contact" onclick="closeMob()">Contact</a></li>
+  <li><a href="https://wa.me/923498012117?text=I%20want%20to%20order%20a%20service" target="_blank" style="color:var(--c1)">⚡ Order Now</a></li>
+</ul></div>
+
+<!-- ==================== HERO ==================== -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><div class="hero-blink"></div>AM Nexus Digital Agency<div class="hero-blink"></div></div>
+      <h1 class="hero-h">
+        <span class="ln1">BUILD YOUR</span>
+        <span class="ln2">DIGITAL EMPIRE</span>
+        <span class="ln3">Next-Gen Web &amp; App Solutions</span>
+      </h1>
+      <p class="hero-sub">Pakistan's most elite digital agency. We engineer premium websites, android apps, AI tools &amp; automation systems at <strong>unmatched speed</strong>. Your vision goes live in just 24 hours.</p>
+      <div class="urgency-bar">LIMITED SLOTS AVAILABLE — Fast Delivery in 1 Day Guaranteed</div>
+      <div class="hero-badges">
+        <span class="hb c">⚡ 1-Day Delivery</span>
+        <span class="hb p">🌐 Custom Websites</span>
+        <span class="hb k">📱 Android Apps</span>
+        <span class="hb g">🤖 AI Tools</span>
+        <span class="hb c">💬 WhatsApp Automation</span>
+        <span class="hb p">☁️ SaaS Platforms</span>
+      </div>
+      <div class="hero-btns">
+        <a class="btn-primary" href="https://wa.me/923498012117?text=I%20want%20to%20order%20a%20service" target="_blank">🔥 Order Now on WhatsApp</a>
+        <a class="btn-outline" href="#services">Explore Services →</a>
+      </div>
+    </div>
+    <div class="hero-right"><canvas id="hero-3d"></canvas></div>
+  </div>
+  <div class="hero-scroll"><div class="hero-scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section id="about">
+  <div class="about-grid">
+    <div class="rev-l"><canvas id="about-3d"></canvas></div>
+    <div class="rev-r">
+      <div class="sec-label">About AM Nexus</div>
+      <h2 class="sec-h">Crafting <span class="g">World-Class</span><br>Digital Solutions</h2>
+      <p class="sec-desc">AM Nexus is a next-generation digital agency built to transform ambitious ideas into powerful realities. We deliver enterprise-grade websites, apps, and AI systems — all with lightning-fast turnaround and zero compromise on quality.</p>
+      <p style="font-size:.85rem;color:var(--dim);line-height:1.8;margin-bottom:6px;">Every business deserves a world-class digital presence. From startups to enterprises, AM Nexus is the agency that makes it happen — fast, reliable, and always 100% mobile-friendly.</p>
+      <div class="tag-row">
+        <span class="tag">⚡ 1-Day Delivery</span>
+        <span class="tag">🔒 Secure & Reliable</span>
+        <span class="tag">♾️ Unlimited Revisions</span>
+        <span class="tag">📱 Mobile-First</span>
+        <span class="tag">🌍 Serving Worldwide</span>
+        <span class="tag">📞 24/7 Support</span>
+      </div>
+      <div class="ceo-panel">
+        <div class="ceo-av">A</div>
+        <div>
+          <div class="ceo-name">Ali Murtaza</div>
+          <div class="ceo-role">Founder &amp; CEO — AM Nexus</div>
+          <div class="ceo-quote">"We don't just build websites. We build digital weapons that dominate markets."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICES ==================== -->
+<section id="services">
+  <div class="cyber-grid"></div>
+  <div style="text-align:center;margin-bottom:52px" class="rev">
+    <div class="sec-label">What We Build</div>
+    <h2 class="sec-h">Premium <span class="g">Services</span></h2>
+    <p class="sec-desc" style="margin:14px auto;text-align:center;max-width:500px">Every service is delivered with enterprise quality, fully responsive, and optimized for success.</p>
+  </div>
+  <div class="sv-grid">
+    <div class="sv-card rev"><div class="sv-num">01</div><span class="sv-icon">🌐</span><h3>Custom Business Websites</h3><p>High-converting websites for all business types — corporate, portfolio, landing pages — pixel-perfect and fully mobile-friendly.</p></div>
+    <div class="sv-card rev"><div class="sv-num">02</div><span class="sv-icon">🛒</span><h3>E-Commerce Platforms</h3><p>Full-featured online stores with payment gateways, inventory, and conversion-optimized product pages that sell.</p></div>
+    <div class="sv-card rev"><div class="sv-num">03</div><span class="sv-icon">📱</span><h3>Android Applications</h3><p>Food delivery apps (Pizza Hut style), service apps, booking systems — fully featured and production-ready.</p></div>
+    <div class="sv-card rev"><div class="sv-num">04</div><span class="sv-icon">⚡</span><h3>Frontend Development</h3><p>Blazing-fast, pixel-perfect frontends using React, Vue, and modern frameworks with stunning animations.</p></div>
+    <div class="sv-card rev"><div class="sv-num">05</div><span class="sv-icon">🔧</span><h3>Backend Development</h3><p>Robust, scalable backend systems — APIs, databases, authentication, cloud infrastructure built for performance.</p></div>
+    <div class="sv-card rev"><div class="sv-num">06</div><span class="sv-icon">💬</span><h3>WhatsApp Marketing Tools</h3><p>Bulk messaging, chatbots, and automated marketing pipelines that put your business directly in customers' hands.</p></div>
+    <div class="sv-card rev"><div class="sv-num">07</div><span class="sv-icon">🤖</span><h3>Automation Systems</h3><p>End-to-end business automation — from lead nurturing to order processing. Save time, eliminate errors, scale fast.</p></div>
+    <div class="sv-card rev"><div class="sv-num">08</div><span class="sv-icon">☁️</span><h3>SaaS Platforms</h3><p>Complete Software-as-a-Service with subscription billing, multi-tenancy, and powerful admin dashboards.</p></div>
+    <div class="sv-card rev"><div class="sv-num">09</div><span class="sv-icon">📞</span><h3>Call Center Solutions</h3><p>VICIdial systems, predictive dialers, IVR setup, and complete call center infrastructure deployment.</p></div>
+    <div class="sv-card rev"><div class="sv-num">10</div><span class="sv-icon">📊</span><h3>CRM Dashboards</h3><p>Custom CRM with lead tracking, pipeline management, client analytics, and team collaboration built-in.</p></div>
+    <div class="sv-card rev"><div class="sv-num">11</div><span class="sv-icon">🛠️</span><h3>Custom Business Tools</h3><p>Tailored software tools for your exact workflow — invoicing, calculators, trackers, and more.</p></div>
+    <div class="sv-card rev"><div class="sv-num">12</div><span class="sv-icon">🧠</span><h3>AI-Based Tools</h3><p>GPT-powered chatbots, AI content generators, image recognition, and intelligent automation systems.</p></div>
+    <div class="sv-card rev"><div class="sv-num">13</div><span class="sv-icon">🖥️</span><h3>Admin Panels</h3><p>Feature-rich admin dashboards with real-time analytics, user management, reports, and full control systems.</p></div>
+    <div class="sv-card rev"><div class="sv-num">14</div><span class="sv-icon">📡</span><h3>Dialer Systems</h3><p>VICIdial configuration, predictive/power dialers, call recording, campaign and agent performance monitoring.</p></div>
+    <div class="sv-card rev"><div class="sv-num">15</div><span class="sv-icon">🎯</span><h3>All Digital Products</h3><p>Any digital product imaginable — if it runs on web or mobile, AM Nexus can engineer it for you.</p></div>
+  </div>
+  <div style="text-align:center;margin-top:44px" class="rev">
+    <a class="btn-primary" href="https://wa.me/923498012117?text=I%20want%20to%20order%20a%20service" target="_blank">💬 Get Started — Chat on WhatsApp</a>
+  </div>
+</section>
+
+<!-- ==================== DIGITAL PRODUCTS ==================== -->
+<section id="products">
+  <div style="text-align:center;margin-bottom:52px" class="rev">
+    <div class="sec-label">Ready-Made Solutions</div>
+    <h2 class="sec-h">Digital <span class="gp">Products</span></h2>
+    <p class="sec-desc" style="margin:14px auto;text-align:center;max-width:480px">Plug-and-play digital solutions — ready to deploy for your business today.</p>
+  </div>
+  <div class="pr-grid">
+    <div class="pr-card rev"><div class="pr-badge hot">🔥 HOT</div><span class="pr-icon">💬</span><h3>WhatsApp Automation Suite</h3><p>Complete WhatsApp system — bulk sending, auto-replies, smart chatbots, campaign scheduling, and contact management.</p></div>
+    <div class="pr-card rev"><div class="pr-badge new">✨ NEW</div><span class="pr-icon">📊</span><h3>Business Analytics Dashboard</h3><p>Real-time BI dashboard with sales tracking, KPIs, performance charts, and team monitoring built-in.</p></div>
+    <div class="pr-card rev"><div class="pr-badge pop">⭐ POPULAR</div><span class="pr-icon">🎯</span><h3>Lead Generation System</h3><p>Automated lead capture, qualification, scoring, and nurturing system that fills your pipeline on autopilot.</p></div>
+    <div class="pr-card rev"><div class="pr-badge rdy">🚀 READY</div><span class="pr-icon">📢</span><h3>Marketing Automation Tools</h3><p>Email sequences, SMS campaigns, social scheduling, and retargeting — one complete marketing machine.</p></div>
+    <div class="pr-card rev"><div class="pr-badge hot">⚙️ CUSTOM</div><span class="pr-icon">🔩</span><h3>Custom Software Solutions</h3><p>Bespoke software engineered from scratch for your exact requirements — scalable, secure, and perfectly tailored.</p></div>
+    <div class="pr-card rev"><div class="pr-badge pop">🤖 PRO</div><span class="pr-icon">🧠</span><h3>AI Chatbot Platform</h3><p>Intelligent AI chatbots for customer support, lead qualification, appointment booking, and 24/7 automation.</p></div>
+  </div>
+</section>
+
+<!-- ==================== DASHBOARD ==================== -->
+<section id="dashboard">
+  <div class="cyber-grid"></div>
+  <div style="text-align:center;margin-bottom:44px" class="rev">
+    <div class="sec-label">Live Preview</div>
+    <h2 class="sec-h">SaaS <span class="g">Dashboard</span></h2>
+    <p class="sec-desc" style="margin:14px auto;text-align:center;max-width:440px">See the enterprise-grade quality of dashboards we build for our clients.</p>
+  </div>
+  <div class="dash-outer rev">
+    <div class="dash-titlebar">
+      <div class="dot" style="background:#ff5f57"></div>
+      <div class="dot" style="background:#febc2e"></div>
+      <div class="dot" style="background:#28c840"></div>
+      <span class="dash-path">AM_NEXUS / ADMIN_PANEL / v2.0 / LIVE</span>
+    </div>
+    <div class="dash-body">
+      <div class="dash-side">
+        <div class="ds-item ac">📊 Dashboard</div>
+        <div class="ds-item">👥 Users</div>
+        <div class="ds-item">📦 Orders</div>
+        <div class="ds-item">📈 Analytics</div>
+        <div class="ds-item">📢 Campaigns</div>
+        <div class="ds-item">💬 Messages</div>
+        <div class="ds-item">🔧 Settings</div>
+      </div>
+      <div class="dash-main">
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-v" style="background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent">3,241</div><div class="kpi-l">Active Users</div><div class="kpi-c up">↑ 9.2% this week</div></div>
+          <div class="kpi"><div class="kpi-v" style="background:linear-gradient(90deg,var(--c4),var(--c1));-webkit-background-clip:text;-webkit-text-fill-color:transparent">1,087</div><div class="kpi-l">Orders Today</div><div class="kpi-c up">↑ 14% vs yesterday</div></div>
+          <div class="kpi"><div class="kpi-v" style="background:linear-gradient(90deg,var(--c2),var(--c3));-webkit-background-clip:text;-webkit-text-fill-color:transparent">98.7%</div><div class="kpi-l">Success Rate</div><div class="kpi-c up">↑ 0.4% improvement</div></div>
+          <div class="kpi"><div class="kpi-v" style="background:linear-gradient(90deg,var(--c3),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent">547</div><div class="kpi-l">New Leads</div><div class="kpi-c dn">↓ 2.1% this month</div></div>
+        </div>
+        <div class="ch-row">
+          <div class="ch-panel">
+            <div class="ch-title">Monthly Performance — 2024</div>
+            <div class="bar-chart" id="barchart"></div>
+          </div>
+          <div class="ch-panel">
+            <div class="ch-title">Traffic Sources</div>
+            <div class="donut-area">
+              <svg width="90" height="90" viewBox="0 0 90 90">
+                <circle cx="45" cy="45" r="34" fill="none" stroke="rgba(0,255,255,0.06)" stroke-width="14"/>
+                <circle cx="45" cy="45" r="34" fill="none" stroke="var(--c1)" stroke-width="14" stroke-dasharray="86 128" stroke-dashoffset="-21" transform="rotate(-90 45 45)"/>
+                <circle cx="45" cy="45" r="34" fill="none" stroke="var(--c2)" stroke-width="14" stroke-dasharray="51 128" stroke-dashoffset="-107" transform="rotate(-90 45 45)"/>
+                <circle cx="45" cy="45" r="34" fill="none" stroke="var(--c3)" stroke-width="14" stroke-dasharray="27 128" stroke-dashoffset="-158" transform="rotate(-90 45 45)"/>
+                <text x="45" y="50" text-anchor="middle" fill="white" font-size="10" font-weight="bold" font-family="Orbitron">64%</text>
+              </svg>
+              <div style="display:flex;flex-direction:column;gap:6px;width:100%">
+                <div class="dl"><div class="dl-dot" style="background:var(--c1)"></div>Organic — 40%</div>
+                <div class="dl"><div class="dl-dot" style="background:var(--c2)"></div>Social — 24%</div>
+                <div class="dl"><div class="dl-dot" style="background:var(--c3)"></div>Direct — 16%</div>
+                <div class="dl"><div class="dl-dot" style="background:#f8c419"></div>Referral — 20%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tbl-panel">
+          <div class="ch-title">Recent Orders</div>
+          <table class="dt">
+            <thead><tr><th>Order ID</th><th>Client</th><th>Service</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>#ORD-8821</td><td>Sarah Ahmed</td><td>E-Commerce Website</td><td><span class="ds dn">Completed</span></td></tr>
+              <tr><td>#ORD-8820</td><td>Bilal Khan</td><td>Android App</td><td><span class="ds pr">In Progress</span></td></tr>
+              <tr><td>#ORD-8819</td><td>Maria Santos</td><td>WhatsApp Bot</td><td><span class="ds dn">Completed</span></td></tr>
+              <tr><td>#ORD-8818</td><td>Ahmed Raza</td><td>CRM Dashboard</td><td><span class="ds pe">Pending</span></td></tr>
+              <tr><td>#ORD-8817</td><td>Zara Malik</td><td>SaaS Platform</td><td><span class="ds pr">In Progress</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WHY ==================== -->
+<section id="why">
+  <div style="text-align:center;margin-bottom:52px" class="rev">
+    <div class="sec-label">Why AM Nexus</div>
+    <h2 class="sec-h">Built Different. <span class="gp">Delivers Different.</span></h2>
+    <p class="sec-desc" style="margin:14px auto;text-align:center;max-width:460px">Custom solutions for every business. Fast &amp; reliable service. Serving clients worldwide.</p>
+  </div>
+  <div class="wy-grid">
+    <div class="wy-card rev"><span class="wy-icon">⚡</span><h3>1-Day Delivery</h3><p>Your website goes live within 24 hours — no waiting, no delays. We deliver while others are still planning.</p></div>
+    <div class="wy-card rev"><span class="wy-icon">🏆</span><h3>Premium Quality</h3><p>Every project built to $10,000+ standards — from design to deployment, we never compromise on excellence.</p></div>
+    <div class="wy-card rev"><span class="wy-icon">🔒</span><h3>100% Satisfaction</h3><p>We work until you're completely satisfied. Unlimited revisions because your vision matters most.</p></div>
+    <div class="wy-card rev"><span class="wy-icon">📱</span><h3>Mobile-First Design</h3><p>Every solution we build is 100% mobile-friendly — perfect on phones, tablets, and desktops.</p></div>
+    <div class="wy-card rev"><span class="wy-icon">🌍</span><h3>Serving Worldwide</h3><p>Trusted by clients across Pakistan and internationally. We deliver world-class results regardless of location.</p></div>
+    <div class="wy-card rev"><span class="wy-icon">📞</span><h3>24/7 Support</h3><p>Round-the-clock support via WhatsApp, email, and call. We're always here when you need us.</p></div>
+  </div>
+</section>
+
+<!-- ==================== STATS ==================== -->
+<section id="stats">
+  <div class="stats-panel rev">
+    <div><div class="stat-v" data-t="1100" data-s="+">0</div><div class="stat-l">Happy Clients</div></div>
+    <div><div class="stat-v" data-t="1000" data-s="+">0</div><div class="stat-l">Projects Completed</div></div>
+    <div><div class="stat-v" data-t="99" data-s="%">0</div><div class="stat-l">Success Rate</div></div>
+    <div><div class="stat-v" data-t="24" data-s="/7">0</div><div class="stat-l">Support Available</div></div>
+  </div>
+</section>
+
+<!-- ==================== PRICING ==================== -->
+<section id="pricing">
+  <div class="cyber-grid"></div>
+  <div style="text-align:center;margin-bottom:52px" class="rev">
+    <div class="sec-label">Service Packages</div>
+    <h2 class="sec-h">Simple <span class="g">Pricing</span></h2>
+    <p class="sec-desc" style="margin:14px auto;text-align:center;max-width:470px">Transparent, competitive pricing for every business size. No hidden fees — just results.</p>
+  </div>
+  <div class="px-grid">
+    <div class="px-card rev">
+      <div class="px-tier">Starter</div>
+      <div class="px-name">Web Starter</div>
+      <div class="px-price">Contact Us</div>
+      <div class="px-price-note">Starting from PKR 15,000 — Custom quote available</div>
+      <div class="px-div"></div>
+      <ul class="px-features">
+        <li>Custom Landing Page (1-5 pages)</li>
+        <li>100% Mobile-Responsive Design</li>
+        <li>Contact Form Integration</li>
+        <li>WhatsApp Chat Button</li>
+        <li>Fast Loading Optimization</li>
+        <li>Delivered in 1 Day</li>
+        <li>1 Round of Revisions</li>
+      </ul>
+      <a class="btn-px ghost" href="https://wa.me/923498012117?text=I%20want%20to%20order%20Web%20Starter%20package" target="_blank">Get Started →</a>
+    </div>
+    <div class="px-card featured rev">
+      <div class="px-tier">Most Popular</div>
+      <div class="px-name">Business Pro</div>
+      <div class="px-price">Contact Us</div>
+      <div class="px-price-note">Starting from PKR 35,000 — Custom quote available</div>
+      <div class="px-div"></div>
+      <ul class="px-features">
+        <li>Full Custom Website (up to 15 pages)</li>
+        <li>E-Commerce or Booking System</li>
+        <li>Admin Panel + Dashboard</li>
+        <li>Payment Gateway Integration</li>
+        <li>WhatsApp Business Integration</li>
+        <li>SEO + Speed Optimization</li>
+        <li>100% Mobile-Friendly</li>
+        <li>Delivered in 1–3 Days</li>
+        <li>Unlimited Revisions</li>
+      </ul>
+      <a class="btn-px solid" href="https://wa.me/923498012117?text=I%20want%20to%20order%20Business%20Pro%20package" target="_blank">Order Now on WhatsApp</a>
+    </div>
+    <div class="px-card rev">
+      <div class="px-tier">Enterprise</div>
+      <div class="px-name">Full Solution</div>
+      <div class="px-price">Contact Us</div>
+      <div class="px-price-note">Custom quote — Android App, SaaS, AI, Automation</div>
+      <div class="px-div"></div>
+      <ul class="px-features">
+        <li>Android App (Food Delivery / Service)</li>
+        <li>SaaS Platform + Subscription System</li>
+        <li>AI Chatbot / Automation Tools</li>
+        <li>WhatsApp Marketing Suite</li>
+        <li>CRM + Call Center Solution</li>
+        <li>VICIdial Dialer Setup</li>
+        <li>Full Backend + APIs</li>
+        <li>Dedicated Project Manager</li>
+        <li>Priority Delivery + 24/7 Support</li>
+      </ul>
+      <a class="btn-px ghost" href="https://wa.me/923498012117?text=I%20want%20a%20custom%20enterprise%20solution%20from%20AM%20Nexus" target="_blank">Get Custom Quote →</a>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:32px" class="rev">
+    <p style="font-size:.82rem;color:var(--dim);font-family:var(--sub)">All packages include: Custom solutions for every business • Fast &amp; reliable service • Money-back satisfaction guarantee</p>
+  </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section id="testimonials">
+  <div style="text-align:center;margin-bottom:52px" class="rev">
+    <div class="sec-label">Client Reviews</div>
+    <h2 class="sec-h">What Our <span class="g">Clients Say</span></h2>
+    <p class="sec-desc" style="margin:14px auto;text-align:center;max-width:440px">Trusted by 1,100+ satisfied clients across Pakistan and beyond.</p>
+  </div>
+  <div class="ts-grid">
+    <div class="ts-card rev"><div class="ts-stars">★★★★★</div><p class="ts-txt">"Amazing service, highly recommended! AM Nexus delivered my e-commerce store in under 24 hours. It looks absolutely stunning and my sales doubled in the first week!"</p><div class="ts-auth"><div class="ts-av" style="background:linear-gradient(135deg,var(--c1),var(--c2))">SA</div><div><div class="ts-name">Sarah Ahmed</div><div class="ts-role">Fashion Boutique Owner</div></div></div></div>
+    <div class="ts-card rev"><div class="ts-stars">★★★★★</div><p class="ts-txt">"Best digital agency I've worked with — period. They built our full food delivery Android app exactly as we imagined. Professional, fast, and incredibly talented."</p><div class="ts-auth"><div class="ts-av" style="background:linear-gradient(135deg,var(--c2),var(--c3))">BK</div><div><div class="ts-name">Bilal Khan</div><div class="ts-role">CEO — QuickBite Delivery</div></div></div></div>
+    <div class="ts-card rev"><div class="ts-stars">★★★★★</div><p class="ts-txt">"Professional and fast delivery! Our WhatsApp automation tool completely transformed how we reach customers. We're getting 10x more engagement. Worth every rupee!"</p><div class="ts-auth"><div class="ts-av" style="background:linear-gradient(135deg,#f8c419,#ff9f47)">MR</div><div><div class="ts-name">Muhammad Raza</div><div class="ts-role">Digital Marketing Manager</div></div></div></div>
+    <div class="ts-card rev"><div class="ts-stars">★★★★★</div><p class="ts-txt">"The CRM dashboard AM Nexus built for our call center is world-class. Ali and his team exceeded every expectation. Fast delivery, great support, and premium quality."</p><div class="ts-auth"><div class="ts-av" style="background:linear-gradient(135deg,var(--c4),var(--c1))">ZM</div><div><div class="ts-name">Zara Malik</div><div class="ts-role">Operations Director — TechCall PK</div></div></div></div>
+    <div class="ts-card rev"><div class="ts-stars">★★★★★</div><p class="ts-txt">"I ordered a SaaS platform and it was delivered in 2 days. The quality blew me away — my investors were genuinely impressed. AM Nexus is the real deal."</p><div class="ts-auth"><div class="ts-av" style="background:linear-gradient(135deg,var(--c3),var(--c2))">AU</div><div><div class="ts-name">Adnan Usman</div><div class="ts-role">Startup Founder — PakSaaS</div></div></div></div>
+    <div class="ts-card rev"><div class="ts-stars">★★★★★</div><p class="ts-txt">"Their AI chatbot now handles 80% of our customer support automatically. The ROI was immediate. If you're serious about your business, AM Nexus is your only call."</p><div class="ts-auth"><div class="ts-av" style="background:linear-gradient(135deg,var(--c2),#ff2cf4)">FN</div><div><div class="ts-name">Fatima Noor</div><div class="ts-role">Head of Growth — RetailMax</div></div></div></div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section id="cta">
+  <div class="cta-box rev">
+    <div class="cta-tag">⚡ Limited Slots — Fast Delivery in 1 Day</div>
+    <h2 class="sec-h">Ready to <span class="g">Launch?</span> Let's Build.</h2>
+    <p>Join 1,100+ businesses who trusted AM Nexus. Get a premium, 100% mobile-friendly digital solution live in 24 hours. Custom solutions for every business — fast &amp; reliable service, serving clients worldwide.</p>
+    <div class="cta-btns">
+      <a class="btn-primary" href="https://wa.me/923498012117?text=I%20want%20to%20order%20a%20service" target="_blank">💬 Order Now on WhatsApp</a>
+      <a class="btn-outline" href="mailto:amnexus47@gmail.com">📧 Send Email</a>
+    </div>
+    <div class="cta-trust">
+      <span class="ct">Serving Clients Worldwide</span>
+      <span class="ct">Fast &amp; Reliable Service</span>
+      <span class="ct">Custom Solutions for Every Business</span>
+      <span class="ct">24/7 Support</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact">
+  <div class="cyber-grid"></div>
+  <div style="margin-bottom:52px" class="rev">
+    <div class="sec-label">Get In Touch</div>
+    <h2 class="sec-h">Start Your <span class="g">Project</span> Today</h2>
+    <p class="sec-desc">Tell us about your idea and we'll respond within the hour. Your dream project is one message away.</p>
+  </div>
+  <div class="co-grid">
+    <div class="co-info rev-l">
+      <div class="co-item"><div class="co-ic">📞</div><div><div class="co-lb">Phone / WhatsApp</div><div class="co-vl"><a href="tel:03498012117">03498012117</a></div></div></div>
+      <div class="co-item"><div class="co-ic">📧</div><div><div class="co-lb">Email</div><div class="co-vl"><a href="mailto:amnexus47@gmail.com">amnexus47@gmail.com</a></div></div></div>
+      <div class="co-item"><div class="co-ic">📸</div><div><div class="co-lb">Instagram</div><div class="co-vl"><a href="https://www.instagram.com/amnexus_digitals?igsh=MXZtcGp4dzJxbHRwNw==" target="_blank">@amnexus_digitals</a></div></div></div>
+      <div class="co-item"><div class="co-ic">👤</div><div><div class="co-lb">Facebook</div><div class="co-vl"><a href="https://www.facebook.com/share/1Baj5gbiXS/" target="_blank">AM Nexus on Facebook</a></div></div></div>
+      <div class="co-item" style="border-left-color:var(--c3)"><div class="co-ic">⚡</div><div><div class="co-lb">Delivery Promise</div><div class="co-vl" style="color:var(--c1)">Website Live in 24 Hours!</div></div></div>
+      <div style="margin-top:8px">
+        <a class="btn-primary" style="display:inline-flex;width:100%;justify-content:center" href="https://wa.me/923498012117?text=I%20want%20to%20order%20a%20service" target="_blank">💬 Chat on WhatsApp Now</a>
+      </div>
+    </div>
+    <div class="rev-r">
+      <div class="co-form">
+        <div class="fg"><label>Your Name</label><input type="text" id="fn" placeholder="Ali Murtaza"></div>
+        <div class="fg"><label>Email Address</label><input type="email" id="fe" placeholder="you@example.com"></div>
+        <div class="fg"><label>Tell Us About Your Project</label><textarea id="fm" placeholder="I need a website / app for my business..."></textarea></div>
+        <button class="f-btn" onclick="sendForm()">🚀 SEND MESSAGE — WE REPLY FAST</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <a class="ft-logo" href="#"><span>AM</span><span>NEXUS</span></a>
+      <p class="ft-desc">Pakistan's most elite digital agency. Premium websites, apps, AI tools &amp; automation — delivered in 1 day. 100% mobile-friendly. Serving clients worldwide.</p>
+      <div class="ft-soc">
+        <a class="soc" href="https://wa.me/923498012117?text=I%20want%20to%20order%20a%20service" target="_blank" title="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a class="soc" href="https://www.instagram.com/amnexus_digitals?igsh=MXZtcGp4dzJxbHRwNw==" target="_blank" title="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="url(#igt)"><defs><linearGradient id="igt" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="50%" stop-color="#dc2743"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a class="soc" href="https://www.facebook.com/share/1Baj5gbiXS/" target="_blank" title="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Custom Websites</a></li>
+        <li><a href="#services">E-Commerce</a></li>
+        <li><a href="#services">Android Apps</a></li>
+        <li><a href="#services">WhatsApp Tools</a></li>
+        <li><a href="#services">AI Tools</a></li>
+        <li><a href="#services">SaaS Platforms</a></li>
+        <li><a href="#services">CRM Systems</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About AM Nexus</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="mailto:amnexus47@gmail.com">Email Us</a></li>
+        <li><a href="https://wa.me/923498012117?text=I%20want%20to%20order%20a%20service" target="_blank">WhatsApp Order</a></li>
+        <li><a href="tel:03498012117">Call: 03498012117</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <p>© 2024 AM Nexus. All rights reserved. Built by Ali Murtaza. Serving clients worldwide.</p>
+    <span class="ft-tag">⚡ WEBSITE READY IN 1 DAY — 100% MOBILE-FRIENDLY</span>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<div id="wa-float">
+  <div class="wa-label">💬 Chat Now — Fast Reply!</div>
+  <a id="wa-btn" href="https://wa.me/923498012117?text=I%20want%20to%20order%20a%20service" target="_blank">
+    <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Order Now
+  </a>
+</div>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+/* ---- CURSOR ---- */
+const cur=document.getElementById('cur'),co=document.getElementById('cur-outer'),
+      ch=document.getElementById('cur-cross-h'),cv2=document.getElementById('cur-cross-v');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+  ch.style.left=mx+'px';ch.style.top=my+'px';
+  cv2.style.left=mx+'px';cv2.style.top=my+'px';
+});
+(function ring(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;co.style.left=rx+'px';co.style.top=ry+'px';requestAnimationFrame(ring);})();
+document.querySelectorAll('a,button,.sv-card,.wy-card,.ts-card,.pr-card,.px-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{co.style.transform='translate(-50%,-50%) scale(2)';co.style.borderColor='rgba(0,255,255,0.8)';cur.style.transform='translate(-50%,-50%) scale(0.5)';});
+  el.addEventListener('mouseleave',()=>{co.style.transform='translate(-50%,-50%) scale(1)';co.style.borderColor='rgba(0,255,255,0.6)';cur.style.transform='translate(-50%,-50%) scale(1)';});
+});
+
+/* ---- NAV ---- */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('solid',scrollY>60));
+function toggleMob(){document.getElementById('mob-nav').classList.toggle('open');}
+function closeMob(){document.getElementById('mob-nav').classList.remove('open');}
+
+/* ---- THREE.JS: HERO CANVAS (full bg) ---- */
+(function(){
+  const cv=document.getElementById('hero-canvas');
+  const rnd=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  rnd.setPixelRatio(Math.min(devicePixelRatio,2));
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(75,1,.1,200);
+  cam.position.z=40;
+  function sz(){const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;rnd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  sz();
+
+  /* STAR FIELD */
+  const sn=3000,sg=new THREE.BufferGeometry(),sp=new Float32Array(sn*3),sc2=new Float32Array(sn*3);
+  for(let i=0;i<sn;i++){
+    sp[i*3]=(Math.random()-.5)*160;sp[i*3+1]=(Math.random()-.5)*120;sp[i*3+2]=(Math.random()-.5)*100;
+    const t=Math.random();
+    if(t<.45){sc2[i*3]=0;sc2[i*3+1]=1;sc2[i*3+2]=1;}
+    else if(t<.75){sc2[i*3]=.75;sc2[i*3+1]=0;sc2[i*3+2]=1;}
+    else{sc2[i*3]=1;sc2[i*3+1]=0;sc2[i*3+2]=.67;}
+  }
+  sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+  sg.setAttribute('color',new THREE.BufferAttribute(sc2,3));
+  sc.add(new THREE.Points(sg,new THREE.PointsMaterial({size:.12,vertexColors:true,transparent:true,opacity:.75})));
+
+  /* NEON GRID PLANE */
+  const gg=new THREE.GridHelper(120,30,0x00ffff,0x001a33);
+  gg.position.y=-20;gg.material.opacity=.25;gg.material.transparent=true;
+  sc.add(gg);
+  const gg2=new THREE.GridHelper(120,30,0xbf00ff,0x110033);
+  gg2.rotation.x=Math.PI/2;gg2.position.z=-40;gg2.material.opacity=.15;gg2.material.transparent=true;
+  sc.add(gg2);
+
+  /* FLOATING RINGS */
+  const rings=[];
+  [[14,.04,0x00ffff,.22],[10,.04,0xbf00ff,.18],[7,.04,0xff00aa,.15],[18,.035,0x00ffff,.1]].forEach(([r,t,c,o],i)=>{
+    const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,10,100),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o}));
+    m.rotation.x=i*.7;m.rotation.y=i*.5;rings.push({m,s:0.004+i*.001});sc.add(m);
+  });
+
+  /* FLOATING ICOSAHEDRA */
+  const floats=[];
+  for(let i=0;i<7;i++){
+    const s=.3+Math.random()*.6;
+    const m=new THREE.Mesh(
+      new THREE.IcosahedronGeometry(s,0),
+      new THREE.MeshBasicMaterial({color:[0x00ffff,0xbf00ff,0xff00aa][i%3],wireframe:true,transparent:true,opacity:.35+Math.random()*.2})
+    );
+    m.position.set((Math.random()-.5)*50,(Math.random()-.5)*30,(Math.random()-.5)*20);
+    floats.push({m,rx:(.003+Math.random()*.007)*(Math.random()>.5?1:-1),ry:(.003+Math.random()*.007)*(Math.random()>.5?1:-1),fy:Math.random()*Math.PI*2,fs:.004+Math.random()*.004});
+    sc.add(m);
+  }
+
+  let mmx=0,mmy=0;
+  document.addEventListener('mousemove',e=>{mmx=(e.clientX/innerWidth-.5)*2;mmy=(e.clientY/innerHeight-.5)*2;});
+
+  let t=0;
+  (function a(){requestAnimationFrame(a);t+=.008;
+    gg.position.z=(t*2)%4;
+    rings.forEach(({m,s})=>{m.rotation.x+=s;m.rotation.y+=s*.7;m.rotation.z+=s*.4;});
+    floats.forEach(({m,rx,ry,fy,fs})=>{m.rotation.x+=rx;m.rotation.y+=ry;m.position.y+=Math.sin(t*fs+fy)*.006;});
+    cam.position.x+=(mmx*8-cam.position.x)*.04;
+    cam.position.y+=(-mmy*5-cam.position.y)*.04;
+    cam.lookAt(sc.position);
+    rnd.render(sc,cam);})();
+  window.addEventListener('resize',sz);
+})();
+
+/* ---- THREE.JS: HERO 3D RIGHT ---- */
+(function(){
+  const cv=document.getElementById('hero-3d');
+  if(!cv)return;
+  const rnd=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  rnd.setPixelRatio(Math.min(devicePixelRatio,2));
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,100);
+  cam.position.z=6;
+  function sz(){const w=cv.clientWidth||400,h=cv.clientHeight||400;rnd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  sz();
+
+  /* Central complex wireframe */
+  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.6,1),new THREE.MeshBasicMaterial({color:0x00ffff,wireframe:true,transparent:true,opacity:.4}));
+  sc.add(core);
+  const inner=new THREE.Mesh(new THREE.OctahedronGeometry(1),new THREE.MeshBasicMaterial({color:0xbf00ff,wireframe:true,transparent:true,opacity:.5}));
+  sc.add(inner);
+  const outer=new THREE.Mesh(new THREE.IcosahedronGeometry(2.3,0),new THREE.MeshBasicMaterial({color:0xff00aa,wireframe:true,transparent:true,opacity:.18}));
+  sc.add(outer);
+
+  /* Orbiting particles */
+  const on=400,og=new THREE.BufferGeometry(),op=new Float32Array(on*3);
+  for(let i=0;i<on;i++){const th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1),r=2.4+Math.random()*.8;op[i*3]=r*Math.sin(ph)*Math.cos(th);op[i*3+1]=r*Math.sin(ph)*Math.sin(th);op[i*3+2]=r*Math.cos(ph);}
+  og.setAttribute('position',new THREE.BufferAttribute(op,3));
+  const orb=new THREE.Points(og,new THREE.PointsMaterial({color:0x00ffff,size:.05,transparent:true,opacity:.9}));
+  sc.add(orb);
+
+  /* Rings */
+  [[2.6,.02,0x00ffff,.55,0,.4,0],[2.2,.02,0xbf00ff,.5,Math.PI/3,.3,.2],[1.9,.02,0xff00aa,.45,Math.PI/2*.7,.5,.4]].forEach(([r,t,c,o,rx,ry,rz])=>{
+    const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,8,90),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o}));
+    m.rotation.x=rx;m.rotation.y=ry;m.rotation.z=rz;sc.add(m);
+  });
+
+  (function a(){requestAnimationFrame(a);
+    core.rotation.y+=.006;core.rotation.x+=.003;
+    inner.rotation.y-=.009;inner.rotation.z+=.004;
+    outer.rotation.y+=.002;outer.rotation.x-=.001;
+    orb.rotation.y+=.004;orb.rotation.x+=.002;
+    sc.children.filter(x=>x.type==='Mesh'&&x!==core&&x!==inner&&x!==outer).forEach((t,i)=>{t.rotation.x+=.008+i*.002;t.rotation.y+=.005;});
+    rnd.render(sc,cam);})();
+  window.addEventListener('resize',sz);
+})();
+
+/* ---- THREE.JS: ABOUT ---- */
+(function(){
+  const cv=document.getElementById('about-3d');
+  if(!cv)return;
+  const rnd=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  rnd.setPixelRatio(Math.min(devicePixelRatio,2));
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,100);
+  cam.position.z=12;
+  function sz(){const w=cv.clientWidth||400,h=cv.clientHeight||400;rnd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  sz();
+  const shapes=[];
+  [
+    [new THREE.IcosahedronGeometry(1.4,1),0x00ffff,[-3,1.5,0],.004,.003,.002],
+    [new THREE.OctahedronGeometry(.9),0xbf00ff,[3,2,-1],.003,.005,.003],
+    [new THREE.TetrahedronGeometry(1),0xff00aa,[-2,-2.5,1],.005,.003,.004],
+    [new THREE.IcosahedronGeometry(.7,0),0x00ff88,[3,-2,-2],.006,.004,.003],
+    [new THREE.OctahedronGeometry(.5),0x00ffff,[0,-.5,-4],.004,.006,.005],
+    [new THREE.IcosahedronGeometry(.4,0),0xbf00ff,[-.5,3,-3],.007,.003,.006],
+  ].forEach(([geo,col,pos,rx,ry,rz])=>{
+    const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:col,wireframe:true,transparent:true,opacity:.5}));
+    m.position.set(...pos);shapes.push({m,rx,ry,rz,oy:pos[1],t:Math.random()*Math.PI*2});sc.add(m);
+  });
+  const pn=700,pg=new THREE.BufferGeometry(),pp=new Float32Array(pn*3),pc=new Float32Array(pn*3);
+  for(let i=0;i<pn;i++){pp[i*3]=(Math.random()-.5)*18;pp[i*3+1]=(Math.random()-.5)*13;pp[i*3+2]=(Math.random()-.5)*8;const t=Math.random();if(t<.45){pc[i*3]=0;pc[i*3+1]=1;pc[i*3+2]=1;}else if(t<.75){pc[i*3]=.75;pc[i*3+1]=0;pc[i*3+2]=1;}else{pc[i*3]=1;pc[i*3+1]=0;pc[i*3+2]=.67;}}
+  pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('color',new THREE.BufferAttribute(pc,3));
+  sc.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.05,vertexColors:true,transparent:true,opacity:.6})));
+  let tt=0;
+  (function a(){requestAnimationFrame(a);tt+=.012;
+    shapes.forEach(({m,rx,ry,rz,oy,t:t0})=>{m.rotation.x+=rx;m.rotation.y+=ry;m.rotation.z+=rz;m.position.y=oy+Math.sin(tt+t0)*.3;});
+    rnd.render(sc,cam);})();
+  window.addEventListener('resize',sz);
+})();
+
+/* ---- BAR CHART ---- */
+window.addEventListener('load',()=>{
+  const bc=document.getElementById('barchart');if(!bc)return;
+  [42,58,73,61,88,95,79,84,91,76,88,97].forEach((v,i)=>{
+    const b=document.createElement('div');b.className='b '+(i%2===0?'even':'odd');b.style.height='0';
+    bc.appendChild(b);setTimeout(()=>{b.style.height=v+'px';},300+i*80);
+  });
+});
+
+/* ---- SCROLL REVEAL ---- */
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:.1});
+document.querySelectorAll('.rev,.rev-l,.rev-r').forEach(el=>obs.observe(el));
+
+/* ---- STAT COUNTERS ---- */
+const sObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    e.target.querySelectorAll('[data-t]').forEach(el=>{
+      const target=+el.dataset.t,sfx=el.dataset.s||'';
+      let v=0,step=target/100;
+      const iv=setInterval(()=>{v+=step;if(v>=target){v=target;clearInterval(iv);}el.textContent=Math.floor(v)+sfx;},18);
+    });sObs.unobserve(e.target);
+  });
+},{threshold:.4});
+const sp=document.querySelector('#stats .stats-panel');if(sp)sObs.observe(sp);
+
+/* ---- CONTACT FORM ---- */
+function sendForm(){
+  const n=document.getElementById('fn').value,e=document.getElementById('fe').value,m=document.getElementById('fm').value;
+  if(!n||!e||!m){alert('Please fill all fields!');return;}
+  window.open('https://wa.me/923498012117?text=Name:%20'+encodeURIComponent(n)+'%0AEmail:%20'+encodeURIComponent(e)+'%0AMessage:%20'+encodeURIComponent(m),'_blank');
+}
+
+/* ---- PARALLAX HERO ---- */
+window.addEventListener('scroll',()=>{
+  const hl=document.querySelector('.hero-left');
+  if(hl&&scrollY<innerHeight){hl.style.transform='translateY('+scrollY*.18+'px)';hl.style.opacity=Math.max(0,1-scrollY/700);}
+});
+
+/* ---- TOUCH ---- */
+if('ontouchstart' in window){
+  document.getElementById('cur').style.display='none';
+  document.getElementById('cur-outer').style.display='none';
+  document.getElementById('cur-cross-h').style.display='none';
+  document.getElementById('cur-cross-v').style.display='none';
+  document.body.style.cursor='default';
+}
+</script>
+</body>
+</html>
